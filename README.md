@@ -17,20 +17,20 @@
 
 ## Overview
 
-LIA-MTR studies how to mix visual sequence context without the quadratic all-pairs interaction of standard softmax attention. It combines an ELU-based positive feature mapping, an adaptive write gate, parallel recurrent memory tracks, and a token-dependent scale mixer.
+LIA-MTR connects an image encoder to a language model using recurrent memory. Instead of comparing every visual token with every other token, it updates memory tracks that retain information for different lengths of time. Learned gates control what enters memory and how the tracks are combined.
 
-The bridge sits between **CLIP-ViT-Large-Patch14** and **Qwen-2.5-3B-Instruct**. Its linear-complexity statement concerns sequence interaction for fixed embedding dimension and a fixed number of retention tracks; it is not a claim that the entire vision-language model has constant memory or unlimited practical context.
+The bridge sits between **CLIP-ViT-Large-Patch14** and **Qwen-2.5-3B-Instruct**. Sequence interaction scales linearly with sequence length when the embedding dimension and number of memory tracks are fixed. Memory use for the complete vision-language model still depends on its other components.
 
-**Research status:** arXiv preprint, 2026. This repository contains the paper, selected figures, and reported-result documentation. Peer-reviewed acceptance is not claimed.
+**Research status:** arXiv preprint, 2026. This repository contains the paper, selected figures, and experiment summaries.
 
 ## Method
 
 - **Positive key features:** ELU-based mapping supports the recurrent accumulation mechanism.
-- **Adaptive write gate:** token-dependent gating controls information injected into the retention state.
-- **Multiple decay scales:** log-linearly distributed decays from 0.70 to 0.995 provide short and long memory horizons.
-- **Scale mixing and readout:** token-specific weights combine retention tracks before the final bridge projection.
+- **Adaptive write gate:** a learned gate controls how much information each token adds to memory.
+- **Multiple decay scales:** decay factors from 0.70 to 0.995 let different tracks retain information over short and long sequences.
+- **Scale mixing and readout:** learned weights combine the memory tracks for each token before the final projection.
 
-The paper analyzes bounded recurrent states under bounded token injections and decay factors strictly between zero and one. These assumptions describe the recurrence; they do not by themselves establish factual reliability or end-to-end generation quality.
+The paper analyzes bounded recurrent states under bounded token injections and decay factors strictly between zero and one. This analysis concerns memory stability; generation quality is evaluated separately.
 
 ## Training and evaluation
 
@@ -55,11 +55,11 @@ These are the paper's reported measurements, not independent reruns for this rep
 
 The results show a trade-off: overall instruction-tuned performance and scene recognition improve in the reported setting, while localized spatial positioning decreases. Phase 1 overall performance also favors the MLP baseline.
 
-### Sequence-routing study
+### Synthetic retrieval study
 
 ![Synthetic retrieval heatmaps for naive linear attention, softmax MHA, and LIA-MTR](assets/retrieval.png)
 
-*Figure 2: the paper's synthetic retrieval heatmaps. These are synthetic sequence-routing probes, not image segmentation or unrestricted real-world visual reasoning results.*
+*Figure 2: the paper's synthetic retrieval heatmaps. These tests measure retrieval within synthetic sequences.*
 
 ### Memory study
 
