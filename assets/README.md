@@ -1,11 +1,7 @@
-# Figure sources
+# Figures
 
-Figures are taken from the corresponding paper without changing the results or graphical content. The project README provides captions and context.
-
-| Asset | Original figure | Source document |
-| --- | --- | --- |
-| `architecture.png` | Figure 1, page 3 | `LIA-MTR.pdf` |
-| `retrieval.png` | Figure 2, page 6 | `LIA-MTR.pdf` |
-| `memory-scaling.png` | Figure 3, page 6 | `LIA-MTR.pdf` |
-
-Figures are credited to the paper's authors. Datasets and models remain subject to their original licenses.
+| Image | Description |
+| --- | --- |
+| [architecture.png](architecture.png) | Recurrent visual-memory bridge between the image encoder and language model. |
+| [retrieval.png](retrieval.png) | Synthetic retrieval results across sequence lengths. |
+| [memory-scaling.png](memory-scaling.png) | Bridge-level forward-pass memory use. |
